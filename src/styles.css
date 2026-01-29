@@ -1,1 +1,190 @@
-/* You can add global styles to this file, and also import other style files */
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* COLORS */
+:root {
+  --primary-pink: #ec4899;
+  --secondary-pink: #f472b6;
+  --light-pink: #fdf2f8;
+  --dark-pink: #831843;
+  --card-bg: rgba(255, 255, 255, 0.85);
+}
+
+/* BODY */
+body {
+  background: linear-gradient(180deg, #fdf2f8, #fce7f3);
+  color: var(--dark-pink);
+  line-height: 1.6;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* NAVBAR */
+.navbar {
+  background: linear-gradient(90deg, var(--primary-pink), var(--secondary-pink));
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.logo {
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+nav a {
+  color: #fff;
+  margin-left: 1.5rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+nav a:hover {
+  opacity: 0.85;
+}
+
+/* HERO */
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(
+    rgba(236, 72, 153, 0.9),
+    rgba(236, 72, 153, 0.9)
+  );
+  color: #fff;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero button {
+  margin-top: 1.5rem;
+  padding: 0.9rem 2.5rem;
+  border: none;
+  background-color: #fff;
+  color: var(--primary-pink);
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(236, 72, 153, 0.4);
+}
+
+/* SECTIONS */
+section {
+  padding: 4rem 0;
+}
+
+section h2 {
+  text-align: center;
+  font-size: 2rem;
+  color: var(--primary-pink);
+  margin-bottom: 2rem;
+}
+
+/* CARD */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 3rem;
+  box-shadow: 0 20px 40px rgba(236, 72, 153, 0.15);
+}
+
+/* ABOUT */
+.about p {
+  text-align: center;
+  margin-bottom: 0.6rem;
+}
+
+/* SKILLS */
+.skills ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1.2rem;
+}
+
+.skills li {
+  background: linear-gradient(135deg, #fff, #ffe4f1);
+  padding: 1.2rem;
+  border-radius: 15px;
+  text-align: center;
+  font-weight: bold;
+  color: var(--primary-pink);
+}
+
+/* PROJECTS */
+.projects ul {
+  list-style: none;
+}
+
+.projects li {
+  background: linear-gradient(135deg, #fff, #ffe4f1);
+  padding: 1.4rem;
+  margin-bottom: 1rem;
+  border-radius: 15px;
+}
+
+/* CONTACT */
+.contact p {
+  text-align: center;
+  margin-bottom: 0.6rem;
+}
+
+.contact a {
+  color: var(--primary-pink);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* FOOTER */
+.footer {
+  background-color: var(--dark-pink);
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 4rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .card {
+    padding: 2rem;
+  }
+}
