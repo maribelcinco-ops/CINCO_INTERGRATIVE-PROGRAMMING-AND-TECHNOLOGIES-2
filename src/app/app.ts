@@ -1,54 +1,55 @@
-
-
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './app.html',
-  styleUrls: ['./app.css']
+  styleUrl: './app.css'
 })
 export class App {
 
-  // Login fields
-  email: string = '';
-  password: string = '';
+  authForm: FormGroup;
 
-  // Register fields
-  regEmail: string = '';
-  regPassword: string = '';
+  isLoginMode = true;
+  showDashboard = false;
 
-  // View controls
-  isLoginView: boolean = true;
-  isSuccess: boolean = false;
+  constructor(private fb: FormBuilder){
 
-  login() {
-    if (this.email && this.password) {
-      this.isSuccess = true;
-    } else {
-      alert('Please enter email and password');
+    this.authForm = this.fb.group({
+      username: [''],
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(6)]]
+    });
+
+  }
+
+  get f(){
+    return this.authForm.controls;
+  }
+
+  toggleMode(){
+    this.isLoginMode = !this.isLoginMode;
+    this.authForm.reset();
+  }
+
+  onSubmit(){
+
+    this.authForm.markAllAsTouched();
+
+    if(this.authForm.invalid){
+      return;
     }
+
+    this.showDashboard = true;
+
   }
 
-  register() {
-    if (this.regEmail && this.regPassword) {
-      alert('Registration successful! Please login.');
-      this.isLoginView = true;
-    } else {
-      alert('Please fill all fields');
-    }
+  logout(){
+    this.showDashboard = false;
+    this.authForm.reset();
   }
 
-  goToRegister() {
-    this.isLoginView = false;
-    this.isSuccess = false;
-  }
-
-  goToLogin() {
-    this.isLoginView = true;
-    this.isSuccess = false;
-  }
 }

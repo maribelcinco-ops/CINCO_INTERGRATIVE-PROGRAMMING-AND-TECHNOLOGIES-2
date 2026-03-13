@@ -1,65 +1,200 @@
+/* GLOBAL */
 
-
-.container {
-  min-height: 100vh;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(135deg, #5f9cff, #7b6cff);
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.form-box,
-.success-box {
-  background: #ffffff;
-  padding: 35px 30px;
-  width: 300px;
-  border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  text-align: center;
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#d12478,#d42068,#c7214d,#e9307d);
+  background-size:300% 300%;
+  animation:gradientMove 8s ease infinite;
 }
 
-h2 {
-  margin-bottom: 20px;
-  color: #333;
-  font-weight: 600;
+/* ANIMATED BACKGROUND */
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
 }
 
-input {
-  width: 100%;
-  padding: 12px;
-  margin: 6px 0;
-  border-radius: 6px;
-  border: 1px solid #e0e0e0;
-  font-size: 14px;
-  outline: none;
+/* LOGIN PAGE */
+
+.container{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  background:#ee83a3;
 }
 
-button {
-  width: 100%;
-  padding: 12px;
-  margin-top: 12px;
-  border: none;
-  border-radius: 6px;
-  background: #5f9cff;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
+/* CARD */
+
+.card{
+  backdrop-filter:blur(12px);
+  background:rgba(255, 255, 255, 0.829);
+  border:1px solid rgba(255,255,255,0.9);
+  padding:40px;
+  width:380px;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.15);
+  color:#444;
+  transition:0.3s;
 }
 
-button:hover {
-  background: #4a84e6;
+.card:hover{
+  transform:translateY(-5px);
 }
 
-a {
-  color: #5f9cff;
-  text-decoration: none;
-  font-weight: 600;
-  cursor: pointer;
+/* TITLES */
+
+.card h2{
+  text-align:center;
+  margin-bottom:8px;
+  color:#d63384;
 }
 
-.success-box img {
-  width: 70px;
-  margin-bottom: 12px;
+.subtitle{
+  text-align:center;
+  font-size:14px;
+  color:#777;
+  margin-bottom:25px;
+}
+
+/* FORM */
+
+.form-group{
+  margin-bottom:18px;
+}
+
+.form-group label{
+  font-size:13px;
+  margin-bottom:6px;
+  display:block;
+  color:#555;
+}
+
+.form-group input{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #f8c8dc;
+  outline:none;
+  font-size:14px;
+  background:#fff;
+}
+
+.form-group input:focus{
+  border-color:#ff8fab;
+  box-shadow:0 0 0 2px rgba(255,143,171,0.2);
+}
+
+small{
+  color:#e63946;
+  font-size:12px;
+}
+
+/* BUTTON */
+
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(135deg,#d6217b,#fb6f92);
+  color:white;
+  font-weight:600;
+  font-size:15px;
+  cursor:pointer;
+  transition:0.25s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* SWITCH LOGIN REGISTER */
+
+.switch{
+  margin-top:20px;
+  text-align:center;
+  font-size:14px;
+}
+
+.switch a{
+  color:#fb6f92;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.switch a:hover{
+  text-decoration:underline;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+  min-height:100vh;
+  padding:40px;
+  background:#f395ba;
+}
+
+/* TOPBAR */
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:40px;
+}
+
+.topbar h2{
+  color:#941d62;
+}
+
+.topbar button{
+  width:auto;
+  background:#fb6f92;
+  color:white;
+  padding:8px 18px;
+}
+
+/* CARDS */
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+}
+
+/* CARD BOX */
+
+.card-box{
+  background:rgba(255, 255, 255, 0.479);
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  transition:0.25s;
+  cursor:pointer;
+  border-left:5px solid #fb6f92;
+}
+
+.card-box h3{
+  margin-bottom:10px;
+  color:#444;
+}
+
+.card-box p{
+  color:#777;
+  font-size:14px;
+}
+
+.card-box:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 35px rgba(0,0,0,0.15);
 }

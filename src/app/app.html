@@ -1,42 +1,97 @@
+<!-- LOGIN / REGISTER -->
+<div *ngIf="!showDashboard">
 
+  <div class="container">
+    <div class="card">
 
-<div class="container">
+      <h2>{{ isLoginMode ? 'Login' : 'Create Account' }}</h2>
 
-  <!-- Success -->
-  <div *ngIf="isSuccess" class="success-box">
-    <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png" alt="success">
-    <h2>Login Successful!</h2>
-    <button (click)="goToLogin()">Back</button>
+      <p class="subtitle">
+        {{ isLoginMode ? 'Welcome back! Please login.' : 'Register a new account.' }}
+      </p>
+
+      <form [formGroup]="authForm" (ngSubmit)="onSubmit()">
+
+        <!-- Username -->
+        <div class="form-group" *ngIf="!isLoginMode">
+          <label>Username</label>
+          <input type="text" formControlName="username" placeholder="Enter username">
+
+          <small *ngIf="f['username']?.invalid && f['username']?.touched">
+            Username is required
+          </small>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" formControlName="email" placeholder="Enter email">
+
+          <small *ngIf="f['email']?.invalid && f['email']?.touched">
+            Valid email is required
+          </small>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" formControlName="password" placeholder="Enter password">
+
+          <small *ngIf="f['password']?.invalid && f['password']?.touched">
+            Password must be at least 6 characters
+          </small>
+        </div>
+
+        <button type="submit">
+          {{ isLoginMode ? 'Login' : 'Register' }}
+        </button>
+
+      </form>
+
+      <div class="switch">
+
+        <span *ngIf="isLoginMode">
+          Don't have an account?
+          <a (click)="toggleMode()">Register</a>
+        </span>
+
+        <span *ngIf="!isLoginMode">
+          Already have an account?
+          <a (click)="toggleMode()">Login</a>
+        </span>
+
+      </div>
+
+    </div>
   </div>
 
-  <!-- Login -->
-  <div *ngIf="isLoginView && !isSuccess" class="form-box">
-    <h2>Login</h2>
+</div>
 
-    <input type="email" placeholder="Email" [(ngModel)]="email">
-    <input type="password" placeholder="Password" [(ngModel)]="password">
+<!-- DASHBOARD -->
+<div *ngIf="showDashboard" class="dashboard">
 
-    <button (click)="login()">Login</button>
-
-    <p>
-      Don't have an account?
-      <a (click)="goToRegister()">Register here</a>
-    </p>
+  <div class="topbar">
+    <h2>Example Dashboard</h2>
+    <button (click)="logout()">Logout</button>
   </div>
 
-  <!-- Register -->
-  <div *ngIf="!isLoginView" class="form-box">
-    <h2>Register</h2>
+  <div class="cards">
 
-    <input type="email" placeholder="Email" [(ngModel)]="regEmail">
-    <input type="password" placeholder="Password" [(ngModel)]="regPassword">
+    <div class="card-box">
+      <h3>Users</h3>
+      <p>Manage users</p>
+    </div>
 
-    <button (click)="register()">Register</button>
+    <div class="card-box">
+      <h3>Admin</h3>
+      <p>Admin controls</p>
+    </div>
 
-    <p>
-      Already have an account?
-      <a (click)="goToLogin()">Login here</a>
-    </p>
+    <div class="card-box">
+      <h3>Student</h3>
+      <p>Student records</p>
+    </div>
+
   </div>
 
 </div>
