@@ -15,6 +15,7 @@ export class App {
 
   isLoginMode = true;
   showDashboard = false;
+  showProfile = false; // ✅ FIX ADDED
 
   constructor(private fb: FormBuilder){
 
@@ -26,8 +27,9 @@ export class App {
 
   }
 
-  get f(){
-    return this.authForm.controls;
+  // ✅ FIXED SAFE GETTER
+  get f() {
+    return this.authForm?.controls || {};
   }
 
   toggleMode(){
@@ -36,7 +38,6 @@ export class App {
   }
 
   onSubmit(){
-
     this.authForm.markAllAsTouched();
 
     if(this.authForm.invalid){
@@ -44,12 +45,23 @@ export class App {
     }
 
     this.showDashboard = true;
-
+    this.showProfile = false;
   }
 
   logout(){
     this.showDashboard = false;
+    this.showProfile = false;
     this.authForm.reset();
   }
 
+  // ✅ PROFILE NAVIGATION (FIXED)
+  goProfile(){
+    this.showProfile = true;
+    this.showDashboard = false;
+  }
+
+  backToDashboard(){
+    this.showProfile = false;
+    this.showDashboard = true;
+  }
 }
