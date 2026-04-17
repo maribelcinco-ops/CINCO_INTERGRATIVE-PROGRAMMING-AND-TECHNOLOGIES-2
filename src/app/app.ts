@@ -1,55 +1,37 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
+import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [FormsModule, NgIf],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
 
-  authForm: FormGroup;
+  isLoggedIn: boolean = false;
 
-  isLoginMode = true;
-  showDashboard = false;
+  username: string = '';
+  password: string = '';
 
-  constructor(private fb: FormBuilder){
+  error: string = '';
 
-    this.authForm = this.fb.group({
-      username: [''],
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]]
-    });
-
-  }
-
-  get f(){
-    return this.authForm.controls;
-  }
-
-  toggleMode(){
-    this.isLoginMode = !this.isLoginMode;
-    this.authForm.reset();
-  }
-
-  onSubmit(){
-
-    this.authForm.markAllAsTouched();
-
-    if(this.authForm.invalid){
-      return;
+  login() {
+    if (this.username === 'admin' && this.password === '1234') {
+      this.isLoggedIn = true;
+      this.error = '';
+    } else {
+      this.error = 'Invalid username or password';
     }
-
-    this.showDashboard = true;
-
   }
 
-  logout(){
-    this.showDashboard = false;
-    this.authForm.reset();
+  // ✅ THIS IS WHAT WAS MISSING
+  logout() {
+    this.isLoggedIn = false;
+    this.username = '';
+    this.password = '';
+    this.error = '';
   }
-
 }

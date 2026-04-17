@@ -1,200 +1,174 @@
 /* GLOBAL */
-
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
 }
 
-body{
-  min-height:100vh;
-  background:linear-gradient(135deg,#d12478,#d42068,#c7214d,#e9307d);
-  background-size:300% 300%;
-  animation:gradientMove 8s ease infinite;
+/* BACKGROUND (FULL PINK THEME LIKE YOUR PROFILE) */
+body {
+  background: linear-gradient(135deg, #d12478, #d42068, #e9307d);
+  min-height: 100vh;
 }
 
-/* ANIMATED BACKGROUND */
-
-@keyframes gradientMove{
-  0%{background-position:0% 50%;}
-  50%{background-position:100% 50%;}
-  100%{background-position:0% 50%;}
+/* ===================== */
+/* LOGIN (UNCHANGED STYLE, BUT MATCHES PINK THEME)
+/* ===================== */
+.login-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-/* LOGIN PAGE */
-
-.container{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  min-height:100vh;
-  background:#ee83a3;
+.login-box {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
 }
 
-/* CARD */
-
-.card{
-  backdrop-filter:blur(12px);
-  background:rgba(255, 255, 255, 0.829);
-  border:1px solid rgba(255,255,255,0.9);
-  padding:40px;
-  width:380px;
-  border-radius:20px;
-  box-shadow:0 20px 40px rgba(0,0,0,0.15);
-  color:#444;
-  transition:0.3s;
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
 }
 
-.card:hover{
-  transform:translateY(-5px);
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  background: #d12478;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
-/* TITLES */
+/* ===================== */
+/* NAVBAR (PINK LIKE YOUR ORIGINAL DESIGN)
+/* ===================== */
 
-.card h2{
-  text-align:center;
-  margin-bottom:8px;
-  color:#d63384;
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
-.subtitle{
-  text-align:center;
-  font-size:14px;
-  color:#777;
-  margin-bottom:25px;
+.navbar {
+  background: linear-gradient(90deg, #d12478, #e9307d);
+  padding: 15px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 
-/* FORM */
-
-.form-group{
-  margin-bottom:18px;
+.navbar .container {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.form-group label{
-  font-size:13px;
-  margin-bottom:6px;
-  display:block;
-  color:#555;
+.logo {
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
 }
 
-.form-group input{
-  width:100%;
-  padding:12px;
-  border-radius:10px;
-  border:1px solid #f8c8dc;
-  outline:none;
-  font-size:14px;
-  background:#fff;
+nav a {
+  color: white;
+  margin-left: 15px;
+  text-decoration: none;
+  font-weight: 500;
 }
 
-.form-group input:focus{
-  border-color:#ff8fab;
-  box-shadow:0 0 0 2px rgba(255,143,171,0.2);
+nav a:hover {
+  text-decoration: underline;
 }
 
-small{
-  color:#e63946;
-  font-size:12px;
+/* ===================== */
+/* HERO SECTION (PINK THEME MATCH)
+/* ===================== */
+.hero {
+  text-align: center;
+  padding: 90px 20px;
+  color: white;
 }
 
-/* BUTTON */
-
-button{
-  width:100%;
-  padding:12px;
-  border:none;
-  border-radius:10px;
-  background:linear-gradient(135deg,#d6217b,#fb6f92);
-  color:white;
-  font-weight:600;
-  font-size:15px;
-  cursor:pointer;
-  transition:0.25s;
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
 }
 
-button:hover{
-  transform:translateY(-2px);
-  box-shadow:0 10px 20px rgba(0,0,0,0.15);
+.hero p {
+  margin: 5px 0;
 }
 
-/* SWITCH LOGIN REGISTER */
-
-.switch{
-  margin-top:20px;
-  text-align:center;
-  font-size:14px;
+.hero button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: #d12478;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-.switch a{
-  color:#fb6f92;
-  font-weight:600;
-  cursor:pointer;
+/* ===================== */
+/* SECTIONS (CARDS KEEP CLEAN BUT MATCH PINK STYLE)
+/* ===================== */
+.container {
+  width: 90%;
+  margin: auto;
 }
 
-.switch a:hover{
-  text-decoration:underline;
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
 }
 
-/* DASHBOARD */
-
-.dashboard{
-  min-height:100vh;
-  padding:40px;
-  background:#f395ba;
+/* HEADINGS */
+.card h2 {
+  color: #d12478;
+  margin-bottom: 15px;
 }
 
-/* TOPBAR */
-
-.topbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:40px;
+/* LISTS */
+ul {
+  padding-left: 20px;
 }
 
-.topbar h2{
-  color:#941d62;
+li {
+  margin: 8px 0;
 }
 
-.topbar button{
-  width:auto;
-  background:#fb6f92;
-  color:white;
-  padding:8px 18px;
+/* CONTACT LINKS */
+.contact a {
+  color: #d12478;
+  font-weight: bold;
+  text-decoration: none;
 }
 
-/* CARDS */
-
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:25px;
+.contact a:hover {
+  text-decoration: underline;
 }
 
-/* CARD BOX */
-
-.card-box{
-  background:rgba(255, 255, 255, 0.479);
-  padding:30px;
-  border-radius:16px;
-  box-shadow:0 10px 25px rgba(0,0,0,0.08);
-  transition:0.25s;
-  cursor:pointer;
-  border-left:5px solid #fb6f92;
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: white;
+  margin-top: 30px;
 }
 
-.card-box h3{
-  margin-bottom:10px;
-  color:#444;
-}
-
-.card-box p{
-  color:#777;
-  font-size:14px;
-}
-
-.card-box:hover{
-  transform:translateY(-6px);
-  box-shadow:0 20px 35px rgba(0,0,0,0.15);
+html {
+  scroll-behavior: smooth;
 }
