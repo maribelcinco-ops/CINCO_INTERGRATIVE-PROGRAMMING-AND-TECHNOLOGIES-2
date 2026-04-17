@@ -15,6 +15,10 @@ export class App {
 
   isLoginMode = true;
   showDashboard = false;
+  showProfile = false;
+
+  // ✅ STORE USERS
+  users: any[] = [];
 
   constructor(private fb: FormBuilder){
 
@@ -26,8 +30,8 @@ export class App {
 
   }
 
-  get f(){
-    return this.authForm.controls;
+  get f() {
+    return this.authForm?.controls || {};
   }
 
   toggleMode(){
@@ -36,20 +40,39 @@ export class App {
   }
 
   onSubmit(){
-
     this.authForm.markAllAsTouched();
 
     if(this.authForm.invalid){
       return;
     }
 
-    this.showDashboard = true;
+    // ✅ REGISTER MODE → SAVE ONLY, DO NOT GO TO DASHBOARD
+    if(!this.isLoginMode){
+      this.users.push(this.authForm.value);
+      this.authForm.reset();
+      return; // ❗ STOP HERE
+    }
 
+    // ✅ LOGIN MODE → NOW GO TO DASHBOARD
+    if(this.isLoginMode){
+      this.showDashboard = true;
+      this.showProfile = false;
+    }
   }
 
   logout(){
     this.showDashboard = false;
+    this.showProfile = false;
     this.authForm.reset();
   }
 
+  goProfile(){
+    this.showProfile = true;
+    this.showDashboard = false;
+  }
+
+  backToDashboard(){
+    this.showProfile = false;
+    this.showDashboard = true;
+  }
 }
